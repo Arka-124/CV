@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepak Jaish — Robotics Engineer · Hardware + Software</title>
+  <meta name="description" content="Deepak Jaish is a robotics engineering student in Delhi who designs mechanisms in CAD, builds them on the bench and writes the code that makes them move.">
+  <meta name="author" content="Deepak Jaish">
+  <meta name="theme-color" content="#f3f0e6">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deepak Jaish — Robotics Engineer · Hardware + Software">
+  <meta property="og:description" content="Designs it in CAD, builds it on the bench, and writes the code that makes it move.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <!-- Apply the saved sheet style before first paint -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('dj-sheet');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'paper';
+        d.setAttribute('data-theme', t);
+      } catch (e) { d.setAttribute('data-theme', 'paper'); }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Drawing-sheet border with zone markers -->
+  <div class="sheet-frame" aria-hidden="true">
+    <div class="zones zones-top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zones zones-left"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Deepak Jaish, back to top">
+      <span class="brand-mark">DJ</span>
+      <span class="brand-text">
+        <span class="brand-name">Deepak Jaish</span>
+        <span class="brand-sub">DWG DJ-2026 · REV A</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#skills"><span>02</span>Skills</a>
+      <a href="#projects"><span>03</span>Projects</a>
+      <a href="#experience"><span>04</span>Experience</a>
+      <a href="#achievements"><span>05</span>Achievements</a>
+      <a href="#contact"><span>06</span>Contact</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="sheet-toggle" id="sheet-toggle" type="button" aria-pressed="false" title="Switch between paper and blueprint">
+        <span class="sheet-toggle-track"><span class="sheet-toggle-knob"></span></span>
+        <span class="sheet-toggle-label">Paper</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-btn-lines" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Sheet 00 — General arrangement</p>
+        <div class="name-block">
+          <h1 id="hero-title" class="hero-name">Deepak<br>Jaish</h1>
+          <div class="dim" aria-hidden="true">
+            <i class="dim-ext"></i><i class="dim-line dim-line-l"></i>
+            <span class="dim-text">Robotics · hardware + software</span>
+            <i class="dim-line dim-line-r"></i><i class="dim-ext"></i>
+          </div>
+        </div>
+        <p class="hero-tagline">I draw it in CAD, build it on the bench, and write the code that makes it move.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projects">See the work</a>
+          <a class="btn btn-line" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <figure class="arm-figure" id="arm-figure">
+        <span class="crop crop-tl"></span><span class="crop crop-tr"></span><span class="crop crop-bl"></span><span class="crop crop-br"></span>
+        <svg class="arm-svg" id="arm-svg" viewBox="0 0 460 340" role="img" aria-labelledby="arm-title arm-desc">
+          <title id="arm-title">Two-joint robot arm drawing</title>
+          <desc id="arm-desc">A line drawing of a planar robot arm. Its gripper follows your pointer using inverse kinematics; joint angles are shown live.</desc>
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" class="hatch-line"/>
+            </pattern>
+          </defs>
+
+          <!-- Reach envelope -->
+          <path id="arm-envelope" class="arm-envelope" d=""/>
+          <text id="arm-envelope-label" class="arm-note" x="0" y="0">REACH R215</text>
+
+          <!-- Ground + base -->
+          <rect id="arm-ground-hatch" class="arm-hatch" x="0" y="0" width="0" height="12"/>
+          <line id="arm-ground" class="arm-thin" x1="0" y1="0" x2="0" y2="0"/>
+          <path id="arm-base" class="arm-body" d=""/>
+
+          <!-- Angle annotations -->
+          <path id="arm-arc1" class="arm-arc" d=""/>
+          <line id="arm-ext" class="arm-centerline" x1="0" y1="0" x2="0" y2="0"/>
+          <path id="arm-arc2" class="arm-arc" d=""/>
+          <text id="arm-t1" class="arm-label" x="0" y="0">θ1</text>
+          <text id="arm-t2" class="arm-label" x="0" y="0">θ2</text>
+
+          <!-- Links -->
+          <line id="arm-l1-o" class="link-outer" x1="0" y1="0" x2="0" y2="0"/>
+          <line id="arm-l1-i" class="link-inner" x1="0" y1="0" x2="0" y2="0"/>
+          <line id="arm-l1-c" class="arm-centerline" x1="0" y1="0" x2="0" y2="0"/>
+          <line id="arm-l2-o" class="link-outer" x1="0" y1="0" x2="0" y2="0"/>
+          <line id="arm-l2-i" class="link-inner" x1="0" y1="0" x2="0" y2="0"/>
+          <line id="arm-l2-c" class="arm-centerline" x1="0" y1="0" x2="0" y2="0"/>
+
+          <!-- Gripper -->
+          <g id="arm-gripper" class="arm-gripper">
+            <path d="M0 -13 V13 M0 -13 H14 L22 -6 M0 13 H14 L22 6"/>
+          </g>
+
+          <!-- Joints -->
+          <g id="arm-j0" class="arm-joint"><circle r="12"/><circle r="3" class="pin"/></g>
+          <g id="arm-j1" class="arm-joint"><circle r="10"/><circle r="2.6" class="pin"/></g>
+
+          <!-- Link length notes -->
+          <text id="arm-l1-label" class="arm-note" x="0" y="0">L1 120</text>
+          <text id="arm-l2-label" class="arm-note" x="0" y="0">L2 95</text>
+
+          <!-- Pointer target -->
+          <g id="arm-target" class="arm-target">
+            <circle r="7"/>
+            <path d="M-13 0 H-4 M4 0 H13 M0 -13 V-4 M0 4 V13"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="fig-no">Fig. 1</span>
+          <span class="fig-text">2-DOF planar arm — move your pointer over this sheet; the gripper solves for it.</span>
+        </figcaption>
+        <dl class="readout" aria-live="off">
+          <div><dt>X</dt><dd id="ro-x">0.0</dd></div>
+          <div><dt>Y</dt><dd id="ro-y">0.0</dd></div>
+          <div><dt>θ1</dt><dd id="ro-t1">0.0°</dd></div>
+          <div><dt>θ2</dt><dd id="ro-t2">0.0°</dd></div>
+        </dl>
+      </figure>
+
+      <dl class="title-block">
+        <div><dt>Drawn by</dt><dd>Deepak Jaish</dd></div>
+        <div><dt>Discipline</dt><dd>Robotics · HW + SW</dd></div>
+        <div><dt>Institute</dt><dd>USAR, GGSIPU</dd></div>
+        <div><dt>Location</dt><dd>Delhi, India</dd></div>
+        <div><dt>Dwg no.</dt><dd>DJ-2026-001</dd></div>
+        <div><dt>Rev</dt><dd>A</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">01</span>
+        <div>
+          <p class="kicker">Sheet 01 — About</p>
+          <h2 id="about-title">Hands on the hardware,<br>head in the code.</h2>
+        </div>
+      </header>
+
+      <div class="about-grid">
+        <figure class="photo-slot" data-reveal>
+          <svg class="photo-placeholder" viewBox="0 0 300 380" role="img" aria-label="Photo placeholder">
+            <rect x="1" y="1" width="298" height="378" class="ph-frame"/>
+            <line x1="1" y1="1" x2="299" y2="379" class="ph-cross"/>
+            <line x1="299" y1="1" x2="1" y2="379" class="ph-cross"/>
+            <circle cx="150" cy="150" r="54" class="ph-head"/>
+            <path d="M62 330 C 70 250, 230 250, 238 330" class="ph-head"/>
+          </svg>
+          <figcaption>
+            <span class="tbd-tag">TBD</span> Portrait — replace <code>assets/img/</code> placeholder
+          </figcaption>
+        </figure>
+
+        <div class="about-copy" data-reveal>
+          <p class="lead">I'm a B.Tech student in Automation &amp; Robotics at USAR, GGSIPU in Delhi. I like to work on every layer of a robot: shaping parts in CAD, printing and wiring them up, then writing the firmware and software that make them move.</p>
+          <p>Most recently I was a hardware designer on <strong>FogBot</strong>, our team's autonomous scout rover for Smart India Hackathon 2026. Projects like that are why I enjoy this field. A design has to hold up in the real world, and when it doesn't, I learn the most from the next iteration.</p>
+
+          <dl class="spec-list">
+            <div><dt>Based in</dt><dd>Delhi, India</dd></div>
+            <div><dt>Studying</dt><dd>B.Tech, Automation &amp; Robotics, 3rd year</dd></div>
+            <div><dt>Works across</dt><dd>Mechanical design · Electronics · Embedded · ROS · ML · Web</dd></div>
+            <div><dt>Team</dt><dd>Track Decoders, SIH 2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 SKILLS ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">02</span>
+        <div>
+          <p class="kicker">Sheet 02 — Bill of materials</p>
+          <h2 id="skills-title">What I build with.</h2>
+        </div>
+      </header>
+
+      <div class="bom-wrap" data-reveal>
+        <table class="bom">
+          <caption class="sr-only">Skills grouped by hardware, software and tools</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Group</th><th scope="col">Components</th><th scope="col">Used for</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bom-item">01</td>
+              <th scope="row">Hardware</th>
+              <td>
+                <ul class="chips">
+                  <li>SolidWorks</li><li>Fusion 360</li><li>AutoCAD</li><li>3D printing</li><li>Electronics</li><li>PCB design</li><li>Microcontrollers</li>
+                </ul>
+              </td>
+              <td class="bom-note">Mechanical design, prototyping and circuits</td>
+            </tr>
+            <tr>
+              <td class="bom-item">02</td>
+              <th scope="row">Software</th>
+              <td>
+                <!-- Confirm languages with Deepak -->
+                <ul class="chips">
+                  <li>Python</li><li>C / C++</li><li>ROS</li><li>Machine learning</li><li>Web development</li>
+                </ul>
+              </td>
+              <td class="bom-note">Control, perception and interfaces</td>
+            </tr>
+            <tr>
+              <td class="bom-item">03</td>
+              <th scope="row">Tools</th>
+              <td>
+                <ul class="chips">
+                  <li>Git</li><li>Linux</li><li>MATLAB</li>
+                </ul>
+              </td>
+              <td class="bom-note">Version control, dev environment and analysis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flow-wrap" data-reveal>
+        <p class="kicker">Detail B — How a build moves through my bench</p>
+        <ol class="flow">
+          <li><span class="flow-no">01</span><strong>Sketch</strong><span>Requirements and rough geometry on paper</span></li>
+          <li><span class="flow-no">02</span><strong>Model</strong><span>Parts and assemblies in CAD</span></li>
+          <li><span class="flow-no">03</span><strong>Fabricate</strong><span>3D print, cut, solder, assemble</span></li>
+          <li><span class="flow-no">04</span><strong>Program</strong><span>Firmware, ROS nodes, interfaces</span></li>
+          <li><span class="flow-no">05</span><strong>Test</strong><span>Measure, break, note what failed</span></li>
+        </ol>
+        <div class="flow-loop" aria-hidden="true"><span>Iterate</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">03</span>
+        <div>
+          <p class="kicker">Sheet 03 — Drawing register</p>
+          <h2 id="projects-title">Projects.</h2>
+        </div>
+      </header>
+
+      <div class="register-bar" data-reveal>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware</button>
+          <button type="button" class="filter" data-filter="software" aria-pressed="false">Software</button>
+          <button type="button" class="filter" data-filter="hybrid" aria-pressed="false">Hybrid</button>
+        </div>
+        <p class="register-note"><span class="tbd-tag">Sample</span> These are sample entries, to be replaced with real projects.</p>
+      </div>
+
+      <div class="project-grid" id="project-grid" aria-live="polite">
+        <noscript><p class="noscript-note">Turn on JavaScript to see the project register.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ 04 EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">04</span>
+        <div>
+          <p class="kicker">Sheet 04 — Revision history</p>
+          <h2 id="experience-title">Experience &amp; education.</h2>
+        </div>
+      </header>
+
+      <div class="exp-grid">
+        <div class="rev-wrap" data-reveal>
+          <table class="rev-table">
+            <caption class="sr-only">Experience, newest first</caption>
+            <thead>
+              <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-tbd">
+                <td class="rev-letter">C</td>
+                <td class="rev-date">[Mon YYYY] – Present</td>
+                <td>
+                  <strong>[Role title] · [Organisation]</strong>
+                  <span>One line on what you worked on and what changed because of it.</span>
+                  <span class="tbd-tag">TBD</span>
+                </td>
+              </tr>
+              <tr class="is-tbd">
+                <td class="rev-letter">B</td>
+                <td class="rev-date">[Mon YYYY] – [Mon YYYY]</td>
+                <td>
+                  <strong>[Role title] · [Organisation]</strong>
+                  <span>Internship, club role or freelance build: what you owned and the result.</span>
+                  <span class="tbd-tag">TBD</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="rev-letter">A</td>
+                <td class="rev-date">2026</td>
+                <td>
+                  <strong>Hardware Designer · Team Track Decoders</strong>
+                  <span>Hardware design for FogBot, an autonomous scout rover built for Smart India Hackathon 2026.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="edu-card" data-reveal>
+          <p class="kicker">Education</p>
+          <h3>B.Tech, Automation &amp; Robotics</h3>
+          <p class="edu-school">University School of Automation &amp; Robotics (USAR)</p>
+          <p class="edu-uni">Guru Gobind Singh Indraprastha University · East Delhi Campus</p>
+          <dl class="spec-list spec-list-tight">
+            <div><dt>Status</dt><dd>3rd year</dd></div>
+            <div><dt>City</dt><dd>Delhi</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">05</span>
+        <div>
+          <p class="kicker">Sheet 05 — Inspection record</p>
+          <h2 id="achievements-title">Achievements.</h2>
+        </div>
+      </header>
+
+      <div class="ach-grid">
+        <article class="ach-card ach-feature" data-reveal>
+          <div class="ach-head">
+            <span class="ach-stamp">SIH 2026</span>
+            <span class="ach-meta">Problem SIH26007 · NMDC Limited</span>
+          </div>
+          <h3>Smart India Hackathon 2026: FogBot</h3>
+          <p>FogBot is an autonomous pilot rover and IoT command centre for open-cast mine haul roads in zero-visibility conditions. I worked on the rover's hardware design with Team Track Decoders.</p>
+          <dl class="spec-list spec-list-tight">
+            <div><dt>Role</dt><dd>Hardware Designer</dd></div>
+            <div><dt>Team</dt><dd>Track Decoders</dd></div>
+          </dl>
+          <div class="ach-links">
+            <a href="https://youtu.be/Vd6CsiFEdiw" target="_blank" rel="noopener noreferrer">Watch the demo ↗</a>
+          </div>
+        </article>
+
+        <article class="ach-card is-tbd" data-reveal>
+          <div class="ach-head"><span class="tbd-tag">TBD</span></div>
+          <h3>[Next achievement]</h3>
+          <p>Competition, certification or recognition: what it was, and what you did to earn it.</p>
+        </article>
+
+        <article class="ach-card is-tbd" data-reveal>
+          <div class="ach-head"><span class="tbd-tag">TBD</span></div>
+          <h3>[Certification / course]</h3>
+          <p>Issuer, year, and a link to the credential.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <header class="sec-head" data-reveal>
+        <span class="balloon">06</span>
+        <div>
+          <p class="kicker">Sheet 06 — Contact</p>
+          <h2 id="contact-title">Got something that<br>needs to move?</h2>
+        </div>
+      </header>
+
+      <div class="contact-grid">
+        <p class="contact-lead" data-reveal>Open to internships, team builds and robotics problems worth solving. The fastest way to reach me is email.</p>
+
+        <ul class="contact-list" data-reveal>
+          <li>
+            <span class="contact-label">Email</span>
+            <a class="contact-value" href="mailto:deepakofficial1212004@gmail.com">deepakofficial1212004@gmail.com</a>
+            <button class="copy-btn" type="button" data-copy="deepakofficial1212004@gmail.com">Copy</button>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a class="contact-value" href="https://www.linkedin.com/in/deepak-jaish-a46a1b376/" target="_blank" rel="noopener noreferrer">in/deepak-jaish ↗</a>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a class="contact-value" href="https://github.com/Deepakjaish" target="_blank" rel="noopener noreferrer">github.com/Deepakjaish ↗</a>
+          </li>
+          <li>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Delhi, India</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <dl class="title-block title-block-footer">
+      <div><dt>Drawn by</dt><dd>Deepak Jaish</dd></div>
+      <div><dt>Built with</dt><dd>HTML · CSS · JavaScript</dd></div>
+      <div><dt>Date</dt><dd>© <span id="year">2026</span></dd></div>
+      <div><dt>Sheet</dt><dd><a href="#top">Back to top ↑</a></dd></div>
+    </dl>
+  </footer>
+
+  <!-- Project detail sheet -->
+  <dialog class="sheet-dialog" id="project-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-dialog-inner">
+      <button class="sheet-close" type="button" id="sheet-close" aria-label="Close project sheet">×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
