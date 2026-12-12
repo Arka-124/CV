@@ -1237,9 +1237,7 @@ a.contact-value:hover { color: var(--line); background-size: 100% 1.5px; }
   margin: clamp(5rem, 10vw, 8rem) auto 0;
   padding: 0 calc(var(--pad-x) + var(--gutter)) calc(var(--gutter) + 2rem);
 }
-.title-block-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.title-block-footer a { text-decoration: none; color: var(--line); }
-.title-block-footer a:hover { text-decoration: underline; }
+.title-block-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -1271,9 +1269,9 @@ a.contact-value:hover { color: var(--line); background-size: 100% 1.5px; }
   .title-block { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .title-block div:nth-child(4) { border-left: 0; }
   .title-block div:nth-child(n+4) { border-top: 1px solid var(--line-soft); }
-  .title-block-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .title-block-footer div:nth-child(4) { border-left: 1px solid var(--line-soft); }
-  .title-block-footer div:nth-child(n+4) { border-top: 0; }
+  .title-block-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .title-block-footer div:nth-child(n) { border-top: 0; border-left: 1px solid var(--line-soft); }
+  .title-block-footer div:first-child { border-left: 0; }
 }
 
 @media (max-width: 900px) {
@@ -1344,7 +1342,9 @@ a.contact-value:hover { color: var(--line); background-size: 100% 1.5px; }
   .title-block div:nth-child(n) { border-left: 0; border-top: 1px solid var(--line-soft); }
   .title-block div:nth-child(even) { border-left: 1px solid var(--line-soft); }
   .title-block div:nth-child(-n+2) { border-top: 0; }
-  .title-block-footer div:nth-child(4) { border-left: 1px solid var(--line-soft); }
+  .title-block-footer { grid-template-columns: 1fr; }
+  .title-block-footer div:nth-child(n) { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .title-block-footer div:first-child { border-top: 0; }
   .readout { grid-template-columns: repeat(2, 1fr); }
   .readout div:nth-child(3) { border-left: 0; }
   .readout div:nth-child(n+3) { border-top: 1px solid var(--line-faint); }
